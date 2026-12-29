@@ -1,0 +1,243 @@
+/* پُل — استایل رابط کاربری */
+:root {
+  --bg: #070b16;
+  --card: rgba(255, 255, 255, .055);
+  --border: rgba(255, 255, 255, .12);
+  --text: #e8ecf5;
+  --muted: #9aa7bd;
+  --cyan: #22d3ee;
+  --indigo: #818cf8;
+}
+
+* { box-sizing: border-box; }
+
+/* attribute hidden باید همیشه برنده باشد */
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Vazirmatn, Vazir, Tahoma, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* هاله‌های پس‌زمینه */
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: .35;
+  z-index: -1;
+  pointer-events: none;
+}
+.bg-glow-1 { width: 480px; height: 480px; background: #155e75; top: -140px; right: -120px; }
+.bg-glow-2 { width: 420px; height: 420px; background: #3730a3; bottom: -160px; left: -120px; }
+
+.view { min-height: 100vh; }
+
+/* ─────────────── صفحه‌ی اصلی ─────────────── */
+#home {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.hero { text-align: center; }
+.logo { width: 84px; height: 84px; filter: drop-shadow(0 6px 24px rgba(34, 211, 238, .35)); }
+.hero h1 {
+  margin: 10px 0 6px;
+  font-size: 3rem;
+  letter-spacing: .5px;
+  color: #22d3ee; /* اگر مرورگر گرادیان متن را پشتیبانی نکند، عنوان همچنان دیده می‌شود */
+  background: linear-gradient(90deg, var(--cyan), var(--indigo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tagline { color: var(--muted); margin: 0; font-size: 1.02rem; line-height: 1.9; }
+.tagline b { color: var(--cyan); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+  backdrop-filter: blur(14px);
+}
+
+.address-form {
+  display: flex;
+  gap: 10px;
+}
+.address-form input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  font-family: inherit;
+}
+.address-form input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, .15);
+}
+.address-form button {
+  background: linear-gradient(90deg, var(--cyan), var(--indigo));
+  color: #06121c;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 26px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.address-form button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.address-form button:active { transform: translateY(0); }
+
+.shake { animation: shake .35s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(6px); }
+  50% { transform: translateX(-6px); }
+  75% { transform: translateX(4px); }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.chips button {
+  background: rgba(255, 255, 255, .06);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.chips button:hover { color: var(--cyan); border-color: var(--cyan); }
+
+.auth-card h2 { margin: 0 0 14px; font-size: 1.1rem; }
+.login-msg { color: #f87171; font-size: .9rem; margin: 10px 0 0; min-height: 1em; }
+
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.card.mini { padding: 18px; }
+.card.mini h3 { margin: 0 0 10px; font-size: 1rem; }
+.card.mini p { margin: 0 0 8px; font-size: .92rem; line-height: 1.9; color: var(--text); }
+.card.mini small { color: var(--muted); font-size: .8rem; }
+.card.mini code {
+  color: var(--cyan);
+  background: rgba(34, 211, 238, .08);
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: .95rem;
+}
+#exitIp { letter-spacing: .5px; }
+
+.card.limits h3 { margin: 0 0 12px; font-size: 1rem; color: #fbbf24; }
+.card.limits ul { margin: 0; padding-inline-start: 20px; }
+.card.limits li { color: var(--muted); font-size: .9rem; line-height: 2.1; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: .82rem;
+  padding-top: 10px;
+}
+
+/* ─────────────── حالت مرورگر ─────────────── */
+.browser-view {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: rgba(10, 15, 30, .92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+.browser-bar button {
+  background: rgba(255, 255, 255, .07);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  width: 38px;
+  height: 36px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+.browser-bar button:hover { border-color: var(--cyan); color: var(--cyan); }
+#btnGo { width: auto; padding: 0 16px; font-weight: 700; }
+#barUrl {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, .4);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: .92rem;
+  outline: none;
+  direction: ltr;
+  text-align: left;
+  font-family: Tahoma, monospace;
+}
+#barUrl:focus { border-color: var(--cyan); }
+
+.progress { height: 3px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.progress .bar {
+  height: 100%;
+  width: 35%;
+  background: linear-gradient(90deg, var(--cyan), var(--indigo));
+  animation: slide 1.1s ease-in-out infinite;
+}
+@keyframes slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+#frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+}
+
+/* موبایل */
+@media (max-width: 560px) {
+  .hero h1 { font-size: 2.3rem; }
+  .address-form { flex-direction: column; }
+  .address-form button { width: 100%; }
+  #btnGo { display: none; }
+}
