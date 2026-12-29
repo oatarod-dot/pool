@@ -1,0 +1,16 @@
+{
+  "name": "bridge-next",
+  "version": "1.0.0",
+  "private": true,
+  "description": "پُل — وب‌پروکسی full-stack با Next.js",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000"
+  },
+  "dependencies": {
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
